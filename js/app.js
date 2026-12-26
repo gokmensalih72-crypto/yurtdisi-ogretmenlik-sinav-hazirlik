@@ -152,6 +152,69 @@ function renderCurrentRoute() {
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
+let deferredInstallPrompt = null;
+
+function setupPwaInstall() {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {
+        // Ignore service worker failures on non-HTTPS/file origins
+      });
+    });
+  }
+
+  const installBtn = document.getElementById('install-app-btn');
+  const modal = document.getElementById('install-modal');
+  const closeIcon = document.getElementById('install-modal-close-icon');
+  if (closeIcon) closeIcon.innerHTML = icon('close');
+
+  const isStandalone =
+    window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (isStandalone && installBtn) {
+    installBtn.hidden = true;
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    if (installBtn) installBtn.hidden = true;
+    showToast('Uygulama ana ekrana eklendi!');
+  });
+
+  const openModal = () => {
+    if (modal) modal.hidden = false;
+  };
+  const closeModal = () => {
+    if (modal) modal.hidden = true;
+  };
+
+  installBtn?.addEventListener('click', async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      if (outcome === 'accepted') {
+        showToast('Uygulama yükleniyor...');
+      }
+    } else {
+      openModal();
+    }
+  });
+
+  document.getElementById('install-modal-close')?.addEventListener('click', closeModal);
+  document.getElementById('install-modal-ok')?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.hidden) closeModal();
+  });
+}
+
 function init() {
   // Populate static icons
   document.querySelectorAll('[data-icon]').forEach((el) => {
@@ -175,6 +238,7 @@ function init() {
     link.addEventListener('click', () => closeMobileMenu());
   });
 
+  setupPwaInstall();
   renderSidebarCountdown();
   window.addEventListener('hashchange', renderCurrentRoute);
   renderCurrentRoute();

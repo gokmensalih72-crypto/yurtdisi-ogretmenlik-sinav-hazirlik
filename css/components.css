@@ -642,6 +642,33 @@ input[type="range"] {
   white-space: nowrap;
 }
 
+/* Install Guide Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(18, 22, 26, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 500px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  padding: 1.4rem 1.55rem;
+  animation: fadeSlideUp 180ms ease-out;
+}
+
 @media (max-width: 980px) {
   .hero-panel {
     grid-template-columns: 1fr;

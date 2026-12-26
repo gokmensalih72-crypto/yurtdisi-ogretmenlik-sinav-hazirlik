@@ -2,10 +2,31 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Yurt Dışı Öğretmenlik 2027 — MEB Sınav Hazırlık Platformu</title>
   <meta name="description" content="2027 MEB Yurt Dışında Görevlendirilecek Öğretmenleri Seçme Sınavı hazırlık uygulaması: 60 soruluk e-Sınav simülasyonu, konu testleri, 2003/5753 mevzuat hap notları, bilgi kartları, mülakat stüdyosu ve puan hesaplayıcı.">
+
+  <!-- PWA & Mobile / Desktop Home Screen App Icons -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#942b28" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14171a" media="(prefers-color-scheme: dark)">
+  <meta name="application-name" content="Yurt Dışı Öğrt.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Yurt Dışı Öğrt.">
+  <meta name="msapplication-TileColor" content="#942b28">
+  <meta name="msapplication-TileImage" content="./icons/icon-144.png">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="./icons/apple-touch-icon-167.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="./icons/apple-touch-icon-152.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="./icons/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png">
+  <link rel="icon" href="./favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
@@ -23,7 +44,7 @@
         <span id="mobile-menu-icon"></span>
       </button>
       <a href="#/" class="brand-compact">
-        <img src="./favicon.svg" alt="" width="28" height="28">
+        <img src="./icons/icon-192.png" alt="" width="28" height="28" class="brand-mark">
         <span>Yurt Dışı Öğretmenlik</span>
       </a>
       <button type="button" class="icon-btn" id="mobile-theme-toggle" aria-label="Tema değiştir">
@@ -37,7 +58,7 @@
     <aside class="sidebar" id="sidebar" aria-label="Ana gezinme">
       <div class="sidebar-header">
         <a href="#/" class="brand">
-          <img src="./favicon.svg" alt="" width="36" height="36" class="brand-mark">
+          <img src="./icons/icon-192.png" alt="" width="38" height="38" class="brand-mark">
           <div class="brand-text">
             <span class="brand-title">Yurt Dışı Öğretmenlik</span>
             <span class="brand-subtitle">2027 MEB Sınav Hazırlık</span>
@@ -94,12 +115,54 @@
             <span class="theme-icon-slot"></span>
             <span id="theme-label">Gece Modu</span>
           </button>
+          <button type="button" class="btn-ghost btn-sm" id="install-app-btn" title="Ana ekrana veya masaüstüne ekle">
+            <span data-icon="download"></span>
+            <span>Yükle</span>
+          </button>
         </div>
       </div>
     </aside>
 
     <!-- Main Content -->
     <main class="main-content" id="main-content" tabindex="-1"></main>
+  </div>
+
+  <!-- Install Guide Modal (iOS / Android / Desktop) -->
+  <div class="modal-backdrop" id="install-modal" hidden role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="modal-card">
+      <div class="row-between">
+        <div class="row-wrap">
+          <img src="./icons/icon-192.png" alt="Uygulama ikonu" width="44" height="44" class="brand-mark">
+          <div>
+            <h2 id="install-modal-title" style="margin:0; font-size:1.15rem;">Ana Ekrana / Masaüstüne Ekle</h2>
+            <span class="muted" style="font-size:0.8rem;">Telefon ve bilgisayarda uygulama gibi kullanın</span>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" id="install-modal-close" aria-label="Pencereyi kapat">
+          <span id="install-modal-close-icon"></span>
+        </button>
+      </div>
+
+      <div class="stack-sm" style="margin-top:1rem;">
+        <div class="surface-subtle stack-sm">
+          <strong>iPhone / iPad (Safari)</strong>
+          <p class="muted" style="margin:0; font-size:0.84rem;">Alt menüdeki <strong>Paylaş</strong> simgesine dokunun, ardından <strong>Ana Ekrana Ekle</strong> seçeneğini seçin.</p>
+        </div>
+        <div class="surface-subtle stack-sm">
+          <strong>Android (Chrome / Edge)</strong>
+          <p class="muted" style="margin:0; font-size:0.84rem;">Sağ üst menüden (<strong>⋮</strong>) <strong>Uygulamayı yükle</strong> veya <strong>Ana ekrana ekle</strong> seçeneğine dokunun.</p>
+        </div>
+        <div class="surface-subtle stack-sm">
+          <strong>Bilgisayar (Windows / macOS)</strong>
+          <p class="muted" style="margin:0; font-size:0.84rem;">Chrome veya Edge adres çubuğunun sağındaki <strong>Yükle</strong> simgesine tıklayarak masaüstü uygulama kısayolu oluşturun.</p>
+        </div>
+      </div>
+
+      <div class="row-between" style="margin-top:1.1rem;">
+        <span class="muted" style="font-size:0.78rem;">İkon tüm ekran boyutları için optimize edildi.</span>
+        <button type="button" class="btn btn-primary btn-sm" id="install-modal-ok">Tamam</button>
+      </div>
+    </div>
   </div>
 
   <!-- Toast Container -->

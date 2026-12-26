@@ -23,7 +23,14 @@
 - **Mevzuat & Hap Notlar:** Aranabilir 2003/5753 BKK madde tablosu, 657 DMK, 1 sayılı CBK ve 2027 müfredat özetleri.
 - **Sözlü & Temsil Yeteneği Mülakat Stüdyosu:** 5 resmî ölçütlü (5 × 20 = 100 puan) öz değerlendirme paneli, 16 komisyon sorusu, konuşma ipuçları, 2 dakikalık konuşma sayacı ve Ek-1 hazırlık rehberi.
 - **Puan & Başvuru Şartı Hesaplayıcısı:** Yazılı + Sözlü + Temsil Yeteneği 3 aşamalı nihai puan hesaplayıcı, puan eşitliği öncelik sırası ve 6 soruluk başvuru uygunluk kontrol listesi.
-- **Gündüz / Gece Modu:** Uzun çalışma oturumları için sıcak kâğıt ve göz yormayan gece teması.
+- **Gündüz / Gece Modu & Çevrimdışı Çalışma:** Uzun çalışma oturumları için sıcak kâğıt ve göz yormayan gece teması, Service Worker desteğiyle çevrimdışı kullanım.
+- **Telefon ve Bilgisayar Ana Ekran İkonu (PWA):** iOS (`apple-touch-icon`), Android (standart & adaptive `maskable` ikonlar) ve Windows/macOS masaüstü (`favicon.ico` + `manifest.webmanifest`) için özel tasarlanmış uygulama ikonu ve tek tıkla yükleme desteği.
+
+## Cep Telefonu ve Bilgisayara Uygulama Olarak Ekleme
+
+- **iPhone / iPad (Safari):** Alt menüden **Paylaş → Ana Ekrana Ekle** yolunu izleyin.
+- **Android (Chrome / Edge):** Sol menüdeki **Yükle** düğmesine veya tarayıcı menüsünden **Uygulamayı yükle** seçeneğine dokunun.
+- **Bilgisayar (Windows / macOS):** Adres çubuğundaki **Yükle** simgesi veya sol menüdeki **Yükle** düğmesiyle masaüstü uygulaması olarak kurun.
 
 ## Yerel Çalıştırma
 

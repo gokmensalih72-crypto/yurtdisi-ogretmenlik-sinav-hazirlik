@@ -1,0 +1,64 @@
+{
+  "id": "./",
+  "name": "Yurt Dışı Öğretmenlik 2027 — MEB Sınav Hazırlık",
+  "short_name": "Yurt Dışı Öğrt.",
+  "description": "2027 MEB Yurt Dışında Görevlendirilecek Öğretmenleri Seçme Sınavı hazırlık uygulaması: 60 soruluk e-Sınav, konu testleri, bilgi kartları, mevzuat notları ve mülakat stüdyosu.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#faf8f4",
+  "theme_color": "#942b28",
+  "categories": ["education", "books", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "60 Soruluk e-Sınav",
+      "short_name": "e-Sınav",
+      "description": "2027 MEB 60 soruluk 75 dakikalık deneme sınavını başlat",
+      "url": "./#/deneme",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Konu Testleri",
+      "short_name": "Testler",
+      "description": "4 sınav alanında anında çözümlü konu testleri",
+      "url": "./#/pratik",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Bilgi Kartları",
+      "short_name": "Kartlar",
+      "description": "40 yüksek verimli 3D tekrar kartı",
+      "url": "./#/kartlar",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

@@ -1,5 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 import { EXAM_DOMAINS, EXAM_META } from '../js/data/examMeta.js';
 import { FLASHCARDS } from '../js/data/flashcards.js';
@@ -94,4 +99,35 @@ test('Flashcards deck covers all 4 domains with 40 unique cards', () => {
   assert.equal(domains.size, 4);
   assert.equal(formatTimeMMSS(75 * 60), '75:00');
   assert.equal(formatTimeMMSS(65), '01:05');
+});
+
+test('PWA manifest, Service Worker, and all mobile/desktop icon assets exist and are valid', () => {
+  const manifestPath = path.join(ROOT_DIR, 'manifest.webmanifest');
+  assert.ok(fs.existsSync(manifestPath), 'manifest.webmanifest must exist');
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  assert.equal(manifest.display, 'standalone');
+  assert.ok(Array.isArray(manifest.icons) && manifest.icons.length >= 4);
+
+  for (const entry of manifest.icons) {
+    const iconFile = path.join(ROOT_DIR, entry.src.replace(/^\.\//, ''));
+    assert.ok(fs.existsSync(iconFile), `Missing manifest icon: ${entry.src}`);
+    assert.ok(fs.statSync(iconFile).size > 1000, `Icon file too small: ${entry.src}`);
+  }
+
+  for (const rel of [
+    'sw.js',
+    'favicon.ico',
+    'favicon.svg',
+    'icons/apple-touch-icon.png',
+    'icons/apple-touch-icon-167.png',
+    'icons/apple-touch-icon-152.png',
+    'icons/icon-144.png',
+    'icons/favicon-48.png',
+    'icons/favicon-32.png',
+    'icons/favicon-16.png',
+  ]) {
+    const full = path.join(ROOT_DIR, rel);
+    assert.ok(fs.existsSync(full), `Missing asset: ${rel}`);
+    assert.ok(fs.statSync(full).size > 200, `Empty/corrupt asset: ${rel}`);
+  }
 });
