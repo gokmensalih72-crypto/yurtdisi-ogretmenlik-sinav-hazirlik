@@ -8,7 +8,9 @@ const DEFAULT_STATE = {
   mistakes: [], // string[]
   bookmarks: [], // string[]
   masteredCards: [], // string[]
-  examHistory: [], // { id, dateISO, score, correct, wrong, blank, total, elapsedSec, byDomain }[]
+  examHistory: [], // { id, examKey, examLabel, dateISO, score, correct, wrong, blank, total, elapsedSec, byDomain }[]
+  completedMockExams: {}, // { [examKey]: { bestScore, lastScore, correct, total, attempts, lastDateISO } }
+  readLessons: [], // string[]
   eligibility: {}, // { [checkId]: boolean }
   streakDays: 0,
   lastStudyDate: null,
@@ -89,7 +91,7 @@ class Store {
     this.save();
   }
 
-  recordExamResult(summary, elapsedSec) {
+  recordExamResult(summary, elapsedSec, examMeta = {}) {
     this.touchStudyDay();
     for (const id of summary.correctIds) {
       const prev = this.state.solved[id] || { attempts: 0 };
@@ -104,9 +106,15 @@ class Store {
     }
     this.state.mistakes = [...mistakeSet];
 
+    const nowISO = new Date().toISOString();
+    const examKey = examMeta.examKey || 'karma';
+    const examLabel = examMeta.examLabel || 'Karma Deneme Sınavı';
+
     this.state.examHistory.unshift({
       id: `exam-${Date.now()}`,
-      dateISO: new Date().toISOString(),
+      examKey,
+      examLabel,
+      dateISO: nowISO,
       score: summary.score,
       correct: summary.correct,
       wrong: summary.wrong,
@@ -115,8 +123,40 @@ class Store {
       elapsedSec,
       byDomain: summary.byDomain,
     });
-    this.state.examHistory = this.state.examHistory.slice(0, 20);
+    this.state.examHistory = this.state.examHistory.slice(0, 30);
+
+    if (examKey && examKey !== 'karma') {
+      const prev = this.state.completedMockExams[examKey] || { bestScore: 0, attempts: 0 };
+      this.state.completedMockExams[examKey] = {
+        bestScore: Math.max(prev.bestScore, summary.score),
+        lastScore: summary.score,
+        correct: summary.correct,
+        total: summary.total,
+        attempts: prev.attempts + 1,
+        lastDateISO: nowISO,
+      };
+    }
+
     this.save();
+  }
+
+  toggleLessonRead(lessonId) {
+    this.touchStudyDay();
+    const set = new Set(this.state.readLessons || []);
+    let read = false;
+    if (set.has(lessonId)) {
+      set.delete(lessonId);
+    } else {
+      set.add(lessonId);
+      read = true;
+    }
+    this.state.readLessons = [...set];
+    this.save();
+    return read;
+  }
+
+  isLessonRead(lessonId) {
+    return (this.state.readLessons || []).includes(lessonId);
   }
 
   toggleBookmark(questionId) {

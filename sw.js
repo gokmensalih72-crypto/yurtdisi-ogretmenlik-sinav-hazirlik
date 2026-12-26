@@ -1,6 +1,6 @@
 // Offline-first Service Worker for Yurt Dışı Öğretmenlik 2027 PWA
 
-const CACHE_NAME = 'yd-ogretmenlik-2027-v2';
+const CACHE_NAME = 'yd-ogretmenlik-2027-v3';
 
 const CORE_ASSETS = [
   './',
@@ -22,9 +22,20 @@ const CORE_ASSETS = [
   './js/utils/scoring.js',
   './js/data/examMeta.js',
   './js/data/questionsTurkce.js',
+  './js/data/questionsTurkceExtra1.js',
+  './js/data/questionsTurkceExtra2.js',
   './js/data/questionsTarihCog.js',
+  './js/data/questionsTarihCogExtra1.js',
+  './js/data/questionsTarihCogExtra2.js',
   './js/data/questionsEgitim.js',
+  './js/data/questionsEgitimExtra1.js',
+  './js/data/questionsEgitimExtra2.js',
   './js/data/questionsMevzuat.js',
+  './js/data/questionsMevzuatExtra.js',
+  './js/data/notesTurkce.js',
+  './js/data/notesTarihCog.js',
+  './js/data/notesEgitim.js',
+  './js/data/notesMevzuat.js',
   './js/data/flashcards.js',
   './js/data/studyNotes.js',
   './js/data/interviewData.js',

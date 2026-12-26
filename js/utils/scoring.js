@@ -1,24 +1,99 @@
-// Pure scoring, exam generation, and countdown utilities (2027 MEB Kılavuzu)
+// Pure scoring, 10-exam catalog, exam generation, and countdown utilities (2027 MEB Kılavuzu)
 
 import { EXAM_DOMAINS, EXAM_META } from '../data/examMeta.js';
 import { QUESTIONS_TURKCE } from '../data/questionsTurkce.js';
+import { QUESTIONS_TURKCE_EXTRA_1 } from '../data/questionsTurkceExtra1.js';
+import { QUESTIONS_TURKCE_EXTRA_2 } from '../data/questionsTurkceExtra2.js';
 import { QUESTIONS_TARIH_COG } from '../data/questionsTarihCog.js';
+import { QUESTIONS_TARIH_COG_EXTRA_1 } from '../data/questionsTarihCogExtra1.js';
+import { QUESTIONS_TARIH_COG_EXTRA_2 } from '../data/questionsTarihCogExtra2.js';
 import { QUESTIONS_EGITIM } from '../data/questionsEgitim.js';
+import { QUESTIONS_EGITIM_EXTRA_1 } from '../data/questionsEgitimExtra1.js';
+import { QUESTIONS_EGITIM_EXTRA_2 } from '../data/questionsEgitimExtra2.js';
 import { QUESTIONS_MEVZUAT } from '../data/questionsMevzuat.js';
+import { QUESTIONS_MEVZUAT_EXTRA } from '../data/questionsMevzuatExtra.js';
 
-export const ALL_QUESTIONS = [
-  ...QUESTIONS_TURKCE,
-  ...QUESTIONS_TARIH_COG,
-  ...QUESTIONS_EGITIM,
-  ...QUESTIONS_MEVZUAT,
-];
+const TURKCE_POOL = [...QUESTIONS_TURKCE, ...QUESTIONS_TURKCE_EXTRA_1, ...QUESTIONS_TURKCE_EXTRA_2];
+const TARIH_POOL = [...QUESTIONS_TARIH_COG, ...QUESTIONS_TARIH_COG_EXTRA_1, ...QUESTIONS_TARIH_COG_EXTRA_2];
+const EGITIM_POOL = [...QUESTIONS_EGITIM, ...QUESTIONS_EGITIM_EXTRA_1, ...QUESTIONS_EGITIM_EXTRA_2];
+const MEVZUAT_POOL = [...QUESTIONS_MEVZUAT, ...QUESTIONS_MEVZUAT_EXTRA];
 
 export const QUESTIONS_BY_DOMAIN = {
-  turkce: QUESTIONS_TURKCE,
-  tarih: QUESTIONS_TARIH_COG,
-  egitim: QUESTIONS_EGITIM,
-  mevzuat: QUESTIONS_MEVZUAT,
+  turkce: TURKCE_POOL,
+  tarih: TARIH_POOL,
+  egitim: EGITIM_POOL,
+  mevzuat: MEVZUAT_POOL,
 };
+
+export const ALL_QUESTIONS = [
+  ...TURKCE_POOL,
+  ...TARIH_POOL,
+  ...EGITIM_POOL,
+  ...MEVZUAT_POOL,
+];
+
+export const MOCK_EXAM_CATALOG = [
+  {
+    number: 1,
+    key: 'deneme-1',
+    title: '2027 Başlangıç & Temel Kavramlar Denemesi',
+    subtitle: 'Kılavuzun temel yapı taşları: geçiş dönemi eserleri, Millî Mücadele, proaktif sınıf yönetimi ve 2003/5753 ana maddeleri.',
+  },
+  {
+    number: 2,
+    key: 'deneme-2',
+    title: 'Dil Bilgisi, İnkılap & Ölçme Odaklı Deneme',
+    subtitle: 'Yazım-noktalama, Türk-İslam tarihi, ölçme hata türleri, geçerlik-güvenirlik ve 657 DMK hak-yükümlülükleri.',
+  },
+  {
+    number: 3,
+    key: 'deneme-3',
+    title: 'Kültürel Miras, Coğrafya & Pedagoji Denemesi',
+    subtitle: 'UNESCO mirasları, Türkiye yer şekilleri, öğretim yöntemleri, sınıf liderliği ve 1 sayılı CBK MEB teşkilatı.',
+  },
+  {
+    number: 4,
+    key: 'deneme-4',
+    title: 'Türk Dünyası, Rehberlik & Mevzuat Denemesi',
+    subtitle: 'Türk edebiyatı klasikleri, Türk Devletleri Teşkilatı, rehberlik ilkeleri, BEP/kaynaştırma ve izin-disiplin hükümleri.',
+  },
+  {
+    number: 5,
+    key: 'deneme-5',
+    title: 'Orta Düzey Genel Tarama Denemesi I',
+    subtitle: 'Anlatım bozuklukları, Osmanlı kültür-medeniyeti, madde analizi (p ve r), gelişim kuramları ve 2003/5753 mali hükümleri.',
+  },
+  {
+    number: 6,
+    key: 'deneme-6',
+    title: 'Orta Düzey Genel Tarama Denemesi II',
+    subtitle: 'Divan ve Halk edebiyatı, Türkiye iklimi ve su kaynakları, öğrenme kuramları, aktif teknikler ve MEB hizmet birimleri.',
+  },
+  {
+    number: 7,
+    key: 'deneme-7',
+    title: 'İleri Düzey Ayırt Edici Sorular Denemesi I',
+    subtitle: 'Türk düşünce tarihi, ekonomik coğrafya ve sınır kapıları, tamamlayıcı ölçme araçları ve 657 DMK disiplin zamanaşımları.',
+  },
+  {
+    number: 8,
+    key: 'deneme-8',
+    title: 'İleri Düzey Ayırt Edici Sorular Denemesi II',
+    subtitle: 'Cumhuriyet edebiyatı, Atatürk dönemi dış politika, çok düzeyli TTK sınıfları, özel eğitim ve 2027 kılavuz incelikleri.',
+  },
+  {
+    number: 9,
+    key: 'deneme-9',
+    title: 'Sınav Provası — Yüksek Tempo Denemesi',
+    subtitle: 'Türk dünyası edebiyatı ve sanatları, bölgesel kalkınma projeleri, kültürel diplomasi, iki dillilik ve güncel genel kültür.',
+  },
+  {
+    number: 10,
+    key: 'deneme-10',
+    title: '2027 Final Genel Tekrar Denemesi',
+    subtitle: '7 Şubat 2027 e-Sınav öncesi tüm kritik başlıklardan derlenmiş kapsamlı son prova denemesi.',
+  },
+];
 
 export function shuffle(list, rng = Math.random) {
   const arr = [...list];
@@ -30,7 +105,24 @@ export function shuffle(list, rng = Math.random) {
 }
 
 /**
- * Generates an official 60-question 2027 mock exam:
+ * Deterministic, non-overlapping 60-question official mock exam (examNumber: 1..10).
+ * Draws disjoint slices from each domain:
+ * 16 Türkçe + 16 Tarih/Coğrafya + 18 Eğitim + 10 Mevzuat = 60 unique questions per exam.
+ */
+export function getOfficialMockExam(examNumber) {
+  const idx = Math.max(1, Math.min(MOCK_EXAM_CATALOG.length, Number(examNumber) || 1)) - 1;
+  const selected = [];
+  for (const domain of EXAM_DOMAINS) {
+    const pool = QUESTIONS_BY_DOMAIN[domain.id] || [];
+    const start = idx * domain.questionCount;
+    const slice = pool.slice(start, start + domain.questionCount);
+    selected.push(...slice);
+  }
+  return selected;
+}
+
+/**
+ * Generates a randomized 60-question 2027 Karma mock exam from the full 600-question pool:
  * 16 Türkçe/Kültür + 16 Tarih/Coğrafya + 18 Eğitim + 10 Mevzuat = 60 questions
  */
 export function generateOfficialExam(rng = Math.random) {

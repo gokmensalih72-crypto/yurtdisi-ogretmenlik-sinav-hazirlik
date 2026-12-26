@@ -1,7 +1,10 @@
-// 60 Soruluk / 75 Dakikalık Resmî MEB e-Sınav Simülasyonu
+// 10 Bağımsız 60 Soruluk Resmî Deneme Sınavı + Karma e-Sınav Simülasyonu
 
 import { EXAM_DOMAINS, EXAM_META } from '../data/examMeta.js';
 import {
+  ALL_QUESTIONS,
+  MOCK_EXAM_CATALOG,
+  getOfficialMockExam,
   generateOfficialExam,
   evaluateExamSession,
   formatTimeMMSS,
@@ -44,47 +47,122 @@ export function renderExamView(container, { navigate, showToast }) {
   renderActiveExam(container, { navigate, showToast });
 }
 
+function startSession(questions, examKey, examLabel, container, ctx) {
+  activeSession = {
+    examKey,
+    examLabel,
+    questions,
+    answers: {},
+    flagged: new Set(),
+    currentIndex: 0,
+    remainingSec: EXAM_META.durationMinutes * 60,
+    totalDurationSec: EXAM_META.durationMinutes * 60,
+    paused: false,
+    finished: false,
+    summary: null,
+    reviewFilter: 'all',
+  };
+  renderActiveExam(container, ctx);
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
 function renderIntro(container, { navigate, showToast }) {
+  const completedMap = store.state.completedMockExams || {};
+  const completedCount = MOCK_EXAM_CATALOG.filter((m) => completedMap[m.key]).length;
+  const pct = Math.round((completedCount / MOCK_EXAM_CATALOG.length) * 100);
+
   container.innerHTML = `
     <div class="stack-lg view-enter">
       <div class="page-header">
         <div>
-          <span class="eyebrow">81 İl MEB e-Sınav Formatı</span>
-          <h1>Mesleki Yeterlilik Yazılı Deneme Sınavı</h1>
+          <span class="eyebrow">81 İl MEB e-Sınav Formatı · 600 Benzersiz Soru</span>
+          <h1>Mesleki Yeterlilik Yazılı Deneme Sınavları</h1>
           <p class="page-lead">
             2027 kılavuzundaki birebir soru ağırlıklarıyla (16 Türkçe/Kültür + 16 Tarih/Coğrafya + 18 Eğitim + 10 Mevzuat)
-            60 soruluk, 75 dakikalık süreli sınav simülasyonu.
+            hazırlanan <strong>10 bağımsız tam deneme sınavı</strong> ve sınırsız karma deneme modu.
           </p>
         </div>
+        <button type="button" class="btn btn-primary" id="btn-begin-official-exam">
+          ${icon('shuffle')}
+          <span>Karma Deneme Başlat (Rastgele 60 Soru)</span>
+        </button>
       </div>
 
-      <div class="grid-2">
+      <section class="surface stack-sm">
+        <div class="row-between">
+          <div>
+            <strong>10 Deneme Tamamlama Durumu</strong>
+            <span class="muted" style="font-size:0.84rem; margin-left:0.5rem;">Her deneme 60 benzersiz soru içerir — denemeler arası soru tekrarı yoktur.</span>
+          </div>
+          <span class="mono" style="font-weight:600;">${completedCount} / ${MOCK_EXAM_CATALOG.length} Deneme</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${pct}%;"></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="catalog-heading">
+        <div class="row-between" style="margin-bottom:0.85rem;">
+          <h2 id="catalog-heading" style="margin:0;">Resmî 2027 Deneme Sınavı Serisi (Deneme 1 – 10)</h2>
+          <span class="tag">60 Soru · 75 Dakika · Baraj 60 Puan</span>
+        </div>
+
+        <div class="mock-exam-grid">
+          ${MOCK_EXAM_CATALOG.map((mock) => {
+            const record = completedMap[mock.key];
+            const isPassed = record && record.bestScore >= EXAM_META.writtenPassScore;
+            const stateClass = record ? (isPassed ? 'is-passed' : 'is-attempted') : '';
+            return `
+              <article class="mock-exam-card ${stateClass}">
+                <div class="row-between" style="align-items:flex-start;">
+                  <div>
+                    <span class="tag mono">Deneme ${mock.number}</span>
+                    <h3 style="margin-top:0.45rem;">${escapeHtml(mock.title)}</h3>
+                  </div>
+                  ${
+                    record
+                      ? `<span class="tag ${isPassed ? 'tag-success' : 'tag-warn'} mono">En İyi: ${record.bestScore.toFixed(1)}</span>`
+                      : `<span class="tag">Çözülmedi</span>`
+                  }
+                </div>
+
+                <p class="muted" style="margin:0; font-size:0.84rem; line-height:1.5;">${escapeHtml(mock.subtitle)}</p>
+
+                <div class="row-between" style="padding-top:0.4rem; border-top:1px solid var(--border-subtle);">
+                  <span class="muted mono" style="font-size:0.78rem;">
+                    ${record ? `${record.attempts} kez çözüldü · Son: ${record.correct}/60` : '16 TR · 16 TC · 18 EĞT · 10 MVZ'}
+                  </span>
+                  <button type="button" class="btn ${record ? 'btn-outline' : 'btn-secondary'} btn-sm btn-start-mock" data-mock-num="${mock.number}" id="btn-start-deneme-${mock.number}">
+                    ${icon('clock')}
+                    <span>${record ? 'Tekrar Çöz' : 'Başlat'}</span>
+                  </button>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      </section>
+
+      <section class="grid-2">
         <div class="surface stack-md">
           <h2>Sınav Kuralları ve Puanlama</h2>
-          <ul style="margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:0.55rem; color:var(--text-secondary);">
-            <li><strong>Soru Sayısı ve Süre:</strong> 60 çoktan seçmeli soru, 75 dakika (soru başına 1 dk 15 sn).</li>
+          <ul style="margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:0.5rem; color:var(--text-secondary); font-size:0.9rem;">
+            <li><strong>Soru Sayısı ve Süre:</strong> 60 çoktan seçmeli soru, 75 dakika (havuz toplamı: ${ALL_QUESTIONS.length} soru).</li>
             <li><strong>Puan Hesabı:</strong> Yalnızca doğru cevaplar dikkate alınır; <strong>yanlış cevap doğruyu götürmez</strong>.</li>
             <li><strong>Formül:</strong> <span class="mono">(Doğru / 60) × 100</span> — Baraj <strong>60 puan (36 doğru)</strong>.</li>
-            <li><strong>Kontenjan Hedefi:</strong> Sözlüye kalmak için yüksek sıralama önerilir (48 doğru = 80 puan, 51 doğru = 85 puan, 54 doğru = 90 puan).</li>
-            <li><strong>Klavye Kısayolları:</strong> <span class="mono">← / →</span> soru değiştir, <span class="mono">A–D</span> şık işaretle, <span class="mono">F</span> inceleme bayrağı koy.</li>
+            <li><strong>Klavye Kısayolları:</strong> <span class="mono">← / →</span> soru değiştir, <span class="mono">A–D</span> şık işaretle, <span class="mono">F</span> bayrak koy.</li>
           </ul>
-          <div class="row-wrap" style="margin-top:0.5rem;">
-            <button type="button" class="btn btn-primary" id="btn-begin-official-exam">
-              ${icon('clock')}
-              <span>Deneme Sınavını Başlat (60 Soru · 75 dk)</span>
-            </button>
-          </div>
         </div>
 
         <div class="surface stack-md">
-          <h2>Bölüm Dağılımı</h2>
+          <h2>Her Denemedeki Resmî Soru Dağılımı</h2>
           <div class="stack-sm">
             ${EXAM_DOMAINS.map(
               (d) => `
               <div class="history-row">
                 <div>
                   <span class="tag ${d.tagClass}">Bölüm ${d.code}</span>
-                  <div style="font-weight:600; margin-top:0.25rem;">${d.name}</div>
+                  <div style="font-weight:600; margin-top:0.2rem; font-size:0.9rem;">${d.name}</div>
                 </div>
                 <span class="mono" style="font-weight:600;">${d.questionCount} Soru</span>
               </div>
@@ -92,25 +170,28 @@ function renderIntro(container, { navigate, showToast }) {
             ).join('')}
           </div>
         </div>
-      </div>
+      </section>
     </div>
   `;
 
   container.querySelector('#btn-begin-official-exam')?.addEventListener('click', () => {
     const questions = generateOfficialExam();
-    activeSession = {
-      questions,
-      answers: {},
-      flagged: new Set(),
-      currentIndex: 0,
-      remainingSec: EXAM_META.durationMinutes * 60,
-      totalDurationSec: EXAM_META.durationMinutes * 60,
-      paused: false,
-      finished: false,
-      summary: null,
-      reviewFilter: 'all',
-    };
-    renderActiveExam(container, { navigate, showToast });
+    startSession(questions, 'karma', 'Karma Deneme Sınavı', container, { navigate, showToast });
+  });
+
+  container.querySelectorAll('.btn-start-mock').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const num = Number(btn.dataset.mockNum);
+      const mock = MOCK_EXAM_CATALOG.find((m) => m.number === num);
+      const questions = getOfficialMockExam(num);
+      startSession(
+        questions,
+        mock ? mock.key : `deneme-${num}`,
+        mock ? `Deneme ${num} — ${mock.title}` : `Deneme ${num}`,
+        container,
+        { navigate, showToast },
+      );
+    });
   });
 }
 
@@ -129,6 +210,7 @@ function renderActiveExam(container, { navigate, showToast }) {
     <div class="view-enter">
       <div class="exam-topbar">
         <div class="row-wrap">
+          <span class="tag tag-egitim">${escapeHtml(s.examLabel)}</span>
           <span class="exam-timer ${s.remainingSec <= 600 ? 'warning' : ''}" id="exam-timer-display">
             ${icon('clock')}
             <span id="timer-text">${formatTimeMMSS(s.remainingSec)}</span>
@@ -237,7 +319,6 @@ function renderActiveExam(container, { navigate, showToast }) {
     </div>
   `;
 
-  // Start countdown interval if not paused
   if (!s.paused) {
     timerInterval = setInterval(() => {
       if (!activeSession || activeSession.paused || activeSession.finished) return;
@@ -358,7 +439,7 @@ function finishExam(container, { navigate, showToast }, timedOut) {
   s.finished = true;
   s.summary = summary;
   s.elapsedSec = elapsedSec;
-  store.recordExamResult(summary, elapsedSec);
+  store.recordExamResult(summary, elapsedSec, { examKey: s.examKey, examLabel: s.examLabel });
   showToast(timedOut ? 'Süre doldu! Sınavınız otomatik değerlendirildi.' : 'Sınavınız değerlendirildi ve geçmişe kaydedildi.');
   renderReport(container, { navigate, showToast });
 }
@@ -380,12 +461,12 @@ function renderReport(container, { navigate, showToast }) {
     <div class="stack-lg view-enter">
       <div class="page-header">
         <div>
-          <span class="eyebrow">Deneme Sınavı Sonuç Karnesi</span>
+          <span class="eyebrow">${escapeHtml(s.examLabel)} · Sonuç Karnesi</span>
           <h1>Performans Analizi</h1>
         </div>
         <div class="row-wrap">
           <button type="button" class="btn btn-outline" id="btn-back-home">Çalışma Merkezi</button>
-          <button type="button" class="btn btn-primary" id="btn-new-exam">Yeni Deneme Başlat</button>
+          <button type="button" class="btn btn-primary" id="btn-new-exam">Tüm Denemelere Dön</button>
         </div>
       </div>
 
@@ -403,7 +484,7 @@ function renderReport(container, { navigate, showToast }) {
             ${
               sum.passed
                 ? `Tebrikler! 60 puanlık yazılı sınav barajını (${EXAM_META.writtenMinCorrect} doğru) geçtiniz. Hatalı yaptığınız ${sum.wrong} soru otomatik olarak Yanlış Defteri’ne eklendi.`
-                : `60 puanlık baraj için en az ${EXAM_META.writtenMinCorrect} doğru gerekiyor. Zayıf kalan bölümlere konu testleriyle odaklanıp yeniden deneyebilirsiniz.`
+                : `60 puanlık baraj için en az ${EXAM_META.writtenMinCorrect} doğru gerekiyor. Zayıf kalan bölümlere konu anlatımı ve konu testleriyle odaklanıp yeniden deneyebilirsiniz.`
             }
           </p>
           <div class="grid-3">

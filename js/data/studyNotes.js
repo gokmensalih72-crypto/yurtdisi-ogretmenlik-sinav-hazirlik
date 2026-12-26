@@ -1,83 +1,13 @@
-// 2027 MEB Yurt Dışı Öğretmenlik Sınavı — Konu Özetleri ve Mevzuat Hap Notları
+// 2027 MEB Yurt Dışı Öğretmenlik Sınavı — 18 Detaylı Konu Anlatımı Ünitesi (4 Alan)
+
+import { NOTES_TURKCE } from './notesTurkce.js';
+import { NOTES_TARIH_COG } from './notesTarihCog.js';
+import { NOTES_EGITIM } from './notesEgitim.js';
+import { NOTES_MEVZUAT } from './notesMevzuat.js';
 
 export const STUDY_NOTES = [
-  {
-    id: 'note-bkk-2003',
-    domain: 'mevzuat',
-    title: '2003/5753 Sayılı Bakanlar Kurulu Kararı — Kritik Sayılar ve Hükümler',
-    summary: 'Sınavın mevzuat bölümünde en sık sorulan temel metin olan 05.06.2003 tarihli Karar’ın tüm sınav odaklı maddeleri.',
-    table: {
-      headers: ['Konu / Madde', 'Hüküm ve Kritik Değer'],
-      rows: [
-        ['Hukuki Dayanak (m.2)', '657 sayılı Devlet Memurları Kanunu’nun Ek 36 ncı maddesi.'],
-        ['Komisyon Üyeleri (m.4)', 'Dışişleri Bakanlığı (koordinatör), Hazine ve Maliye, Millî Eğitim, Kültür ve Turizm Bakanlıkları ile YTB temsilcileri. Din görevlileri için Diyanet temsilcisi de katılır.'],
-        ['Karar Alma Usulü (m.5)', 'Bakanlıklararası Ortak Kültür Komisyonu kararlarını OYBİRLİĞİ ile alır.'],
-        ['Toplam Personel Üst Sınırı (m.6)', 'Komisyonca görevlendirilecek toplam personel sayısı 3.500’ü geçemez.'],
-        ['Görevlendirme Süresi (m.8)', '1 yıldır; başarılı olunması ve ülke koşullarına göre birer yıllık uzatmalarla en fazla 5 yıl olabilir.'],
-        ['Türkiye Maaşı (m.11)', 'Personel aylıklı izinli sayılır; ek ders, fazla çalışma, ek tazminat gibi fiilî göreve bağlı ödemeler hariç kadro aylığı Türkiye’de TL olarak kurumunca ödenir.'],
-        ['Yurt Dışı Aylığı (m.12)', 'Fiilen göreve başlama tarihinden itibaren Dışişleri Bakanlığı bütçesinden her ay ayrıca ödenir.'],
-        ['Yol & Tedavi Giderleri (m.10)', 'İlk gidiş ve kesin dönüş harcırahı (6245 sayılı Kanun) ile tedavi giderleri bağlı bulunulan kurumun bütçesinden karşılanır.'],
-        ['Yıllık İzin (m.13)', 'Her bir yıllık dönem için 30 gündür; öğretmenler bu izni eğitim-öğretime ara verilen dönemlerde kullanır.'],
-        ['Hastalık İzni Sınırı (m.13)', 'Bir yıllık dönemde 90 günü aşan hastalık izninde yurt dışı görev sona erdirilir.'],
-        ['Aylıksız İzin (m.13/D & m.14)', 'Görevli öğretmen yurt dışı görevi süresince aylıksız izin KULLANAMAZ. Memur eşine 657 DMK m.108 kapsamında aylıksız izin verilebilir.'],
-        ['Yurda Dönüşte Başlama', 'Görev süresi sona eren personel, bitim tarihinden itibaren 15 gün içinde yurt içindeki asli görevine başlamak zorundadır.'],
-      ],
-    },
-    callout: 'Sınav İpucu: 11 Aralık 2026 tarihinden sonraki mevzuat değişiklikleri 2027 yazılı sınav sorularına yansıtılmayacaktır.',
-  },
-  {
-    id: 'note-dmk-cbk',
-    domain: 'mevzuat',
-    title: '657 Sayılı DMK & 1 Sayılı CBK (MEB Bölümü) Özeti',
-    summary: 'Devlet memurlarının hakları, disiplin rejimi ve Millî Eğitim Bakanlığı’nın teşkilat yapısı.',
-    bullets: [
-      '657 DMK m.102 Yıllık İzin: 1–10 yıl (10 yıl dâhil) hizmeti olanlar 20 gün; 10 yıldan fazla hizmeti olanlar 30 gün.',
-      '657 DMK m.104 Mazeret İzni: Eşin doğum yapması 10 gün; kendisinin/çocuğunun evlenmesi veya eş, çocuk, anne-baba-kardeş vefatı 7 gün.',
-      '657 DMK m.125 Disiplin Cezaları: Uyarma, Kınama, Aylıktan Kesme (1/30 – 1/8), Kademe İlerlemesinin Durdurulması (1–3 yıl), Devlet Memurluğundan Çıkarma.',
-      '657 DMK m.127 Zamanaşımı: Soruşturmaya başlama ilk 4 cezada öğrenmeden itibaren 1 ay, çıkarmada 6 ay; ceza verme yetkisi fiilin işlenmesinden itibaren 2 yıl.',
-      '1 Sayılı CBK — Yükseköğretim ve Yurt Dışı Eğitim Genel Müdürlüğü: Yurt dışındaki vatandaş ve soydaşların eğitim hizmetlerini yürütür, eğitim müşavirliği ve ataşeliklerini koordine eder.',
-      '1 Sayılı CBK — Talim ve Terbiye Kurulu Başkanlığı: Bakanlığın bilimsel danışma ve karar organıdır; öğretim programları, ders kitapları ve denklik esaslarını belirler.',
-    ],
-    callout: '2027 Güncellemesi: Pasaport Kanunu, uluslararası kuruluşlar ve Türk eğitim tarihi başlıkları 2027 yazılı kılavuzundan çıkarılmıştır; dikkatinizi bu üç temel mevzuat metnine yoğunlaştırın.',
-  },
-  {
-    id: 'note-egitim-2027',
-    domain: 'egitim',
-    title: '2027’de Genişletilen Eğitim Bilimleri (18 Soru — %30 Ağırlık)',
-    summary: 'Sınavın en yüksek soru sayısına sahip bölümüdür. 2027’de Sınıf Yönetimi, Ölçme-Değerlendirme ve Rehberlik-Özel Eğitim doğrudan müfredata eklendi.',
-    bullets: [
-      'Sınıf Yönetimi Yaklaşımları: Önlemsel (proaktif — sorun doğmadan kural/planlama), Tepkisel (ödül-ceza), Gelişimsel (yaş özelliklerine uygun), Bütünsel (hepsinin sentezi). İstenmeyen davranışta daima "en az müdahale" (göz teması → yakınlaşma → sessiz uyarı) esastır.',
-      'Ölçme ve Değerlendirme: Geçerlik (amaca hizmet), Güvenirlik (tutarlılık/tesadüfi hatadan arınıklık), Kullanışlılık (ekonomi/kolaylık). Sabit & sistematik hata → geçerliği düşürür; tesadüfi hata → hem güvenirliği hem geçerliği düşürür.',
-      'Değerlendirme Türleri: Tanılayıcı (başta hazırbulunuşluk), Biçimlendirici (süreç içi notsuz izleme/dönüt), Düzey Belirleyici (süreç sonu not/belge).',
-      'Rehberlik ve Özel Eğitim: Gönüllülük, gizlilik, süreklilik ve bireyin özerkliği temeldir (rehberlik birey adına karar vermez). Özel gereksinimli öğrenciler için en az kısıtlayıcı ortamda kaynaştırma/bütünleştirme ve BEP esastır.',
-      'Gelişim & Öğrenme: Piaget (7–11 Somut İşlemler, 12+ Soyut İşlemler), Vygotsky (Yakınsak Gelişim Alanı + Yapı İskelesi), Erikson (Ergenlik = Kimlik vs. Rol Karmaşası), Bandura (Model alma).',
-      'Kültürel Diplomasi & İki Dilli Eğitim: Çok yaşlı/karma düzeyli TTK sınıflarında farklılaştırılmış öğretim ve iletişimsel dil yaklaşımı temel stratejidir.',
-    ],
-    callout: 'Strateji Notu: Eğitim Bilimleri tek başına sınavın %30’unu (18 soru) oluşturur; barajı (36 doğru) güvenle aşmak ve 85+ puan bandına çıkmak için en kritik alandır.',
-  },
-  {
-    id: 'note-turkce-kultur',
-    domain: 'turkce',
-    title: 'Türk Kültürü, UNESCO Mirasımız, Edebiyat ve Düşünce Tarihi',
-    summary: 'Hem yazılı sınavın 16 soruluk 1. bölümünde hem de Ankara’daki her iki sözlü sınavda en belirleyici kültür başlıkları.',
-    bullets: [
-      'Geçiş Dönemi (Karahanlı) 4 Temel Eser: Kutadgu Bilig (Yusuf Has Hacib), Divanü Lügati’t-Türk (Kaşgarlı Mahmud), Atabetü’l-Hakayık (Edip Ahmet Yükneki), Divan-ı Hikmet (Hoca Ahmet Yesevi).',
-      'UNESCO Karma Miraslarımız (Sadece 2 tane): Göreme Millî Parkı ve Kapadokya (1985) ile Pamukkale-Hierapolis (1988).',
-      'Öne Çıkan Somut Olmayan Kültürel Miraslarımız: Meddahlık, Mevlevi Sema Törenleri, Âşıklık, Karagöz, Nevruz, Kırkpınar, Türk Kahvesi, Ebru, Çini, Dede Korkut, Geleneksel Türk Okçuluğu, Hüsn-i Hat, Tezhip, Çay Kültürü, Nasreddin Hoca Fıkra Anlatma Geleneği.',
-      'Türk Bilim ve Düşünce Şahsiyetleri: Farabi (Muallim-i Sani / El-Medinetü’l-Fazıla), İbn Sina (Avicenna / El-Kanun fi’t-Tıb), Biruni (coğrafya/astronomi), Harezmi (cebir/sıfır), Uluğ Bey (Semerkant Rasathanesi), Ali Kuşçu (İstanbul matematik-astronomi), Piri Reis (Kitab-ı Bahriye), Katip Çelebi (Cihannüma).',
-      'Yazım ve Noktalama Sık Sorulanlar: "yurt dışı", "yurt içi", "hafta sonu", "pek çok", "hiç kimse" ayrı; "hiçbir", "birçok", "biraz", "olağanüstü", "oysaki", "mademki" bitişik yazılır.',
-    ],
-  },
-  {
-    id: 'note-tarih-cografya',
-    domain: 'tarih',
-    title: 'Genel Türk Tarihi, İnkılap Tarihi, Türk Dünyası ve Türkiye Coğrafyası',
-    summary: '16 soruluk Tarih ve Coğrafya bölümünün dönüm noktaları ve coğrafi anahtar verileri.',
-    bullets: [
-      'İlk Türk Devletleri: Asya Hun (Mete Han — onlu sistem), Göktürkler (Türk adını devlet adı yapan ilk devlet, Orhun Yazıtları), Uygurlar (yerleşik hayat, matbaa, kâğıt, mimari).',
-      'Millî Mücadele Kronolojisi: 19 Mayıs 1919 Samsun → Amasya Genelgesi (22 Haziran) → Erzurum Kongresi (bölgesel toplanış, ulusal karar, manda reddi) → Sivas Kongresi (tüm cemiyetlerin birleşmesi) → 23 Nisan 1920 TBMM → Sakarya (savunmadan taarruza) → 30 Ağustos 1922 Başkomutanlık → 24 Temmuz 1923 Lozan → 29 Ekim 1923 Cumhuriyet.',
-      'Türk Dünyası Kuruluşları: TDT (2009 Nahçıvan / 2021 İstanbul: Türkiye, Azerbaycan, Kazakistan, Kırgızistan, Özbekistan tam üye; Macaristan, Türkmenistan, KKTC gözlemci), TÜRKSOY (1993 — kültür), TÜRKPA (parlamenter asamble), Türk Akademisi (Astana).',
-      'Türkiye Coğrafyası Hızlı Veriler: 36°–42°K, 26°–45°D (76 dk yerel saat farkı). En uzun kara sınırı Suriye, en kısa Nahçıvan. Sınırlarımız içi en uzun nehir Kızılırmak. En büyük göl Van Gölü. Dünya lideri maden: Bor (%70+).',
-    ],
-  },
+  ...NOTES_TURKCE,
+  ...NOTES_TARIH_COG,
+  ...NOTES_EGITIM,
+  ...NOTES_MEVZUAT,
 ];

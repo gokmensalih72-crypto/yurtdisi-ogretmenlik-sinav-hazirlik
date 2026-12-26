@@ -669,7 +669,201 @@ input[type="range"] {
   animation: fadeSlideUp 180ms ease-out;
 }
 
+/* 10 Mock Exams Catalog Grid */
+.mock-exam-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.mock-exam-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem 1.3rem;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.mock-exam-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.mock-exam-card.is-passed {
+  border-left: 3px solid var(--status-success);
+}
+
+.mock-exam-card.is-attempted {
+  border-left: 3px solid var(--accent-gold);
+}
+
+/* Detailed Study Textbook Layout */
+.lesson-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 1.35rem;
+  align-items: start;
+}
+
+.lesson-toc {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  box-shadow: var(--shadow-xs);
+  position: sticky;
+  top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-height: calc(100vh - 2.5rem);
+  overflow-y: auto;
+}
+
+.lesson-toc-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  padding: 0.6rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.lesson-toc-item:hover {
+  background: var(--bg-subtle);
+}
+
+.lesson-toc-item.active {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.lesson-toc-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.lesson-toc-meta {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.lesson-reader {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem 2rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1.45rem;
+}
+
+.objectives-box {
+  background: var(--bg-subtle);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.2rem;
+  border-left: 3px solid var(--accent-secondary);
+}
+
+.lesson-section {
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.lesson-section:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.lesson-section h3 {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.lesson-section p {
+  margin: 0 0 0.7rem;
+  color: var(--text-secondary);
+  max-width: 74ch;
+  line-height: 1.7;
+}
+
+.lesson-points {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  max-width: 74ch;
+}
+
+.lesson-points li {
+  line-height: 1.6;
+}
+
+.mnemonic-box {
+  background: var(--accent-secondary-soft);
+  border-left: 3px solid var(--accent-secondary);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.15rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.exam-tip-box {
+  background: var(--accent-gold-soft);
+  border-left: 3px solid var(--accent-gold);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.15rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.lesson-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
 @media (max-width: 980px) {
+  .lesson-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-toc {
+    position: static;
+    max-height: 260px;
+  }
+
+  .mock-exam-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-reader {
+    padding: 1.3rem 1.25rem;
+  }
   .hero-panel {
     grid-template-columns: 1fr;
   }

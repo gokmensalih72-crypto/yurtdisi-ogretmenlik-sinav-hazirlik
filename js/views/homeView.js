@@ -1,40 +1,47 @@
 // Çalışma Merkezi (Ana Sayfa) Görünümü
 
 import { EXAM_DOMAINS, EXAM_META, EXAM_TIMELINE } from '../data/examMeta.js';
-import { FLASHCARDS } from '../data/flashcards.js';
-import { ALL_QUESTIONS, QUESTIONS_BY_DOMAIN, getCountdownToWrittenExam, formatTimeMMSS } from '../utils/scoring.js';
+import { STUDY_NOTES } from '../data/studyNotes.js';
+import {
+  ALL_QUESTIONS,
+  QUESTIONS_BY_DOMAIN,
+  MOCK_EXAM_CATALOG,
+  getCountdownToWrittenExam,
+  formatTimeMMSS,
+  escapeHtml,
+} from '../utils/scoring.js';
 import { icon } from '../utils/icons.js';
 import { store } from '../state/store.js';
 
 export function renderHomeView(container, { navigate, showToast }) {
-  const { solved, mistakes, bookmarks, masteredCards, examHistory, streakDays } = store.state;
+  const { solved, mistakes, bookmarks, readLessons = [], completedMockExams = {}, examHistory } = store.state;
   const totalPool = ALL_QUESTIONS.length;
   const solvedIds = Object.keys(solved);
   const correctSolvedCount = solvedIds.filter((id) => solved[id]?.isCorrect).length;
   const accuracyPct = solvedIds.length > 0 ? Math.round((correctSolvedCount / solvedIds.length) * 100) : 0;
   const countdown = getCountdownToWrittenExam();
-  const latestExam = examHistory[0];
+  const completedExamCount = MOCK_EXAM_CATALOG.filter((m) => completedMockExams[m.key]).length;
 
   container.innerHTML = `
     <div class="stack-lg view-enter">
       <section class="hero-panel" aria-label="Genel bakış">
         <div class="stack-md">
           <div>
-            <span class="eyebrow">2027 MEB Kılavuzuna Tam Uyumlu</span>
+            <span class="eyebrow">2027 MEB Kılavuzuna Tam Uyumlu · 600 Soru · 10 Tam Deneme</span>
             <h1>Yurt Dışı Öğretmenlik Sınavı Hazırlık Merkezi</h1>
             <p class="page-lead">
-              7 Şubat 2027 Mesleki Yeterlilik Yazılı Sınavı (60 soru · 75 dk), sözlü değerlendirme ve
-              Temsil Yeteneği mülakatı için tek yerde yapılandırılmış çalışma ortamı.
+              7 Şubat 2027 Mesleki Yeterlilik Yazılı Sınavı (60 soru · 75 dk) için 10 bağımsız tam deneme,
+              18 detaylı konu anlatımı, bilgi kartları ve Ankara mülakat stüdyosu.
             </p>
           </div>
           <div class="row-wrap">
             <button type="button" class="btn btn-primary" id="home-start-exam">
               ${icon('clock')}
-              <span>60 Soruluk e-Sınav Başlat</span>
+              <span>10 Deneme Sınavına Git</span>
             </button>
-            <button type="button" class="btn btn-outline" id="home-quick-practice">
-              ${icon('layers')}
-              <span>Konu Testi Çöz</span>
+            <button type="button" class="btn btn-outline" id="home-open-notes">
+              ${icon('book')}
+              <span>Konu Anlatımları (18 Ünite)</span>
             </button>
             ${
               mistakes.length > 0
@@ -52,16 +59,16 @@ export function renderHomeView(container, { navigate, showToast }) {
             <div class="metric-label">Yazılı sınava kalan (${EXAM_META.writtenDateLabel})</div>
           </div>
           <div class="metric-box">
+            <div class="metric-value">${completedExamCount}<span class="muted" style="font-size:0.95rem">/${MOCK_EXAM_CATALOG.length}</span></div>
+            <div class="metric-label">Tamamlanan resmî deneme</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-value">${readLessons.length}<span class="muted" style="font-size:0.95rem">/${STUDY_NOTES.length}</span></div>
+            <div class="metric-label">Okunan detaylı konu ünitesi</div>
+          </div>
+          <div class="metric-box">
             <div class="metric-value">${solvedIds.length}<span class="muted" style="font-size:0.95rem">/${totalPool}</span></div>
             <div class="metric-label">Çözülen soru · Başarı %${accuracyPct}</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-value">${masteredCards.length}<span class="muted" style="font-size:0.95rem">/${FLASHCARDS.length}</span></div>
-            <div class="metric-label">Öğrenilen bilgi kartı</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-value">${latestExam ? `${latestExam.score.toFixed(1)}` : `${streakDays || 0} Gün`}</div>
-            <div class="metric-label">${latestExam ? 'Son deneme puanı (Baraj 60)' : 'Aktif çalışma serisi'}</div>
           </div>
         </div>
       </section>
@@ -81,6 +88,7 @@ export function renderHomeView(container, { navigate, showToast }) {
             const domainSolved = pool.filter((q) => solved[q.id]);
             const domainCorrect = pool.filter((q) => solved[q.id]?.isCorrect);
             const pct = pool.length > 0 ? Math.round((domainCorrect.length / pool.length) * 100) : 0;
+            const domainLessons = STUDY_NOTES.filter((n) => n.domain === d.id).length;
             return `
               <article class="domain-card">
                 <div class="domain-head">
@@ -93,7 +101,7 @@ export function renderHomeView(container, { navigate, showToast }) {
                 <p class="domain-subtopics">${d.description}</p>
                 <div class="stack-sm">
                   <div class="row-between" style="font-size:0.8rem;">
-                    <span class="muted">Havuz ilerlemesi: ${domainCorrect.length}/${pool.length} doğru (${domainSolved.length} çözüldü)</span>
+                    <span class="muted">Havuz: ${domainCorrect.length}/${pool.length} doğru (${domainSolved.length} çözüldü) · ${domainLessons} konu ünitesi</span>
                     <span class="mono" style="font-weight:600;">%${pct}</span>
                   </div>
                   <div class="progress-track">
@@ -101,11 +109,14 @@ export function renderHomeView(container, { navigate, showToast }) {
                   </div>
                 </div>
                 <div class="row-wrap" style="margin-top:0.25rem;">
+                  <button type="button" class="btn btn-outline btn-sm domain-notes-btn" data-domain="${d.id}">
+                    Konu Anlatımı
+                  </button>
                   <button type="button" class="btn btn-outline btn-sm domain-practice-btn" data-domain="${d.id}">
-                    Konu Testi Çöz
+                    Konu Testi (${pool.length})
                   </button>
                   <button type="button" class="btn-ghost btn-sm domain-cards-btn" data-domain="${d.id}">
-                    Bilgi Kartları
+                    Kartlar
                   </button>
                 </div>
               </article>
@@ -147,7 +158,7 @@ export function renderHomeView(container, { navigate, showToast }) {
           </div>
           ${
             examHistory.length === 0
-              ? `<p class="muted" style="margin:0;">Henüz tamamlanmış bir 60 soruluk deneme sınavınız yok. İlk denemenizi başlatarak 4 alandaki güçlü ve zayıf yönlerinizi görün.</p>`
+              ? `<p class="muted" style="margin:0;">Henüz tamamlanmış bir deneme sınavınız yok. 10 bağımsız 60 soruluk denemeden ilkiyle başlayarak 4 alandaki seviyenizi ölçün.</p>`
               : `<div class="stack-sm">
                   ${examHistory
                     .slice(0, 5)
@@ -162,8 +173,8 @@ export function renderHomeView(container, { navigate, showToast }) {
                       return `
                         <div class="history-row">
                           <div>
-                            <div style="font-weight:600; font-size:0.9rem;">${dateStr}</div>
-                            <div class="muted" style="font-size:0.78rem;">${ex.correct} doğru · ${ex.wrong} yanlış · ${ex.blank} boş · Süre ${formatTimeMMSS(ex.elapsedSec)}</div>
+                            <div style="font-weight:600; font-size:0.9rem;">${escapeHtml(ex.examLabel || 'Deneme Sınavı')}</div>
+                            <div class="muted" style="font-size:0.78rem;">${dateStr} · ${ex.correct} doğru · ${ex.wrong} yanlış · ${ex.blank} boş · ${formatTimeMMSS(ex.elapsedSec)}</div>
                           </div>
                           <span class="tag ${passed ? 'tag-success' : 'tag-error'} mono">${ex.score.toFixed(2)} Puan</span>
                         </div>
@@ -205,11 +216,15 @@ export function renderHomeView(container, { navigate, showToast }) {
   `;
 
   container.querySelector('#home-start-exam')?.addEventListener('click', () => navigate('exam'));
-  container.querySelector('#home-quick-practice')?.addEventListener('click', () => navigate('practice'));
+  container.querySelector('#home-open-notes')?.addEventListener('click', () => navigate('notes'));
   container.querySelector('#home-review-mistakes')?.addEventListener('click', () => navigate('practice', { mode: 'mistakes' }));
   container.querySelector('#go-mistakes')?.addEventListener('click', () => navigate('practice', { mode: 'mistakes' }));
   container.querySelector('#go-bookmarks')?.addEventListener('click', () => navigate('practice', { mode: 'bookmarks' }));
   container.querySelector('#go-interview')?.addEventListener('click', () => navigate('interview'));
+
+  container.querySelectorAll('.domain-notes-btn').forEach((btn) => {
+    btn.addEventListener('click', () => navigate('notes', { domain: btn.dataset.domain }));
+  });
 
   container.querySelectorAll('.domain-practice-btn').forEach((btn) => {
     btn.addEventListener('click', () => navigate('practice', { domain: btn.dataset.domain }));
@@ -220,7 +235,7 @@ export function renderHomeView(container, { navigate, showToast }) {
   });
 
   container.querySelector('#reset-progress-btn')?.addEventListener('click', () => {
-    if (window.confirm('Tüm çözülen soru istatistikleri, yanlış defteri ve deneme geçmişi sıfırlansın mı?')) {
+    if (window.confirm('Tüm çözülen soru istatistikleri, okunan konular, yanlış defteri ve deneme geçmişi sıfırlansın mı?')) {
       store.resetProgress();
       showToast('Çalışma verileri sıfırlandı.');
       renderHomeView(container, { navigate, showToast });

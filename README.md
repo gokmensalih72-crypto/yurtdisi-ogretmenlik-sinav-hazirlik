@@ -16,11 +16,11 @@
 
 ## Öne Çıkan Özellikler
 
-- **Çalışma Merkezi:** 7 Şubat 2027 yazılı sınavına canlı geri sayım, 4 sınav alanında ilerleme çubukları, 3 aşamalı 2027 sınav takvimi ve son deneme geçmişi.
-- **Gerçekçi e-Sınav Simülasyonu:** 2027 soru dağılımıyla (16 + 16 + 18 + 10 = 60 soru) 75 dakikalık süreli deneme, 1–60 soru gezgini, inceleme bayrağı, klavye kısayolları (`←/→`, `A–D`, `F`) ve ayrıntılı sonuç karnesi.
-- **Konu Testleri & Yanlış Defteri:** 84 çözümlü sorudan oluşan havuzda anında gerekçeli açıklama, soru kaydetme ve hatalı yapılan soruların otomatik toplandığı Yanlış Defteri.
+- **Çalışma Merkezi:** 7 Şubat 2027 yazılı sınavına canlı geri sayım, 4 sınav alanında ilerleme çubukları, 10 deneme ve 18 konu ünitesi tamamlama takibi.
+- **10 Bağımsız Resmî Deneme Sınavı + Karma Mod:** 600 benzersiz sorudan oluşan **Deneme 1 – Deneme 10** (denemeler arası soru tekrarı olmadan her biri 16 + 16 + 18 + 10 = 60 soru, 75 dakika), 1–60 soru gezgini, bayraklama, klavye kısayolları (`←/→`, `A–D`, `F`) ve ayrıntılı sonuç karnesi.
+- **Konu Testleri & Yanlış Defteri:** 600 çözümlü soru havuzunda (160 Türkçe/Kültür, 160 Tarih/Coğrafya, 180 Eğitim, 100 Mevzuat) anında gerekçeli açıklama, soru kaydetme ve hatalı soruların otomatik toplandığı Yanlış Defteri.
+- **Detaylı Konu Anlatımı & Mevzuat Rehberi (18 Ünite):** Her kategoride (4 Türkçe & Kültür, 4 Tarih & Coğrafya, 6 Eğitim Bilimleri, 4 Mevzuat & Genel Kültür) öğrenme hedefleri, alt başlıklar, karşılaştırma tabloları, hafıza kodlamaları, MEB sınav tuzakları, arama ve *Okundu* takibi.
 - **3D Bilgi Kartları (40 Kart):** Kritik 2003/5753 sayıları, UNESCO mirasları, eğitim bilimleri ve tarih-coğrafya özetleri için aktif hatırlama kartları (`Boşluk` ile çevirme, "Öğrendim / Tekrar Et" takibi).
-- **Mevzuat & Hap Notlar:** Aranabilir 2003/5753 BKK madde tablosu, 657 DMK, 1 sayılı CBK ve 2027 müfredat özetleri.
 - **Sözlü & Temsil Yeteneği Mülakat Stüdyosu:** 5 resmî ölçütlü (5 × 20 = 100 puan) öz değerlendirme paneli, 16 komisyon sorusu, konuşma ipuçları, 2 dakikalık konuşma sayacı ve Ek-1 hazırlık rehberi.
 - **Puan & Başvuru Şartı Hesaplayıcısı:** Yazılı + Sözlü + Temsil Yeteneği 3 aşamalı nihai puan hesaplayıcı, puan eşitliği öncelik sırası ve 6 soruluk başvuru uygunluk kontrol listesi.
 - **Gündüz / Gece Modu & Çevrimdışı Çalışma:** Uzun çalışma oturumları için sıcak kâğıt ve göz yormayan gece teması, Service Worker desteğiyle çevrimdışı kullanım.
