@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yurt Dışı Öğretmenlik 2027 — MEB Sınav Hazırlık Platformu</title>
+  <meta name="description" content="2027 MEB Yurt Dışında Görevlendirilecek Öğretmenleri Seçme Sınavı hazırlık uygulaması: 60 soruluk e-Sınav simülasyonu, konu testleri, 2003/5753 mevzuat hap notları, bilgi kartları, mülakat stüdyosu ve puan hesaplayıcı.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Ana içeriğe atla</a>
+
+  <div class="app-shell">
+    <!-- Mobile Header -->
+    <header class="mobile-header" id="mobile-header">
+      <button type="button" class="icon-btn" id="mobile-menu-toggle" aria-label="Menüyü aç" aria-expanded="false">
+        <span id="mobile-menu-icon"></span>
+      </button>
+      <a href="#/" class="brand-compact">
+        <img src="./favicon.svg" alt="" width="28" height="28">
+        <span>Yurt Dışı Öğretmenlik</span>
+      </a>
+      <button type="button" class="icon-btn" id="mobile-theme-toggle" aria-label="Tema değiştir">
+        <span class="theme-icon-slot"></span>
+      </button>
+    </header>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Ana gezinme">
+      <div class="sidebar-header">
+        <a href="#/" class="brand">
+          <img src="./favicon.svg" alt="" width="36" height="36" class="brand-mark">
+          <div class="brand-text">
+            <span class="brand-title">Yurt Dışı Öğretmenlik</span>
+            <span class="brand-subtitle">2027 MEB Sınav Hazırlık</span>
+          </div>
+        </a>
+        <button type="button" class="icon-btn sidebar-close-btn" id="sidebar-close" aria-label="Menüyü kapat">
+          <span id="sidebar-close-icon"></span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group">
+          <span class="nav-group-label">Çalışma</span>
+          <a href="#/" class="nav-link" data-route="home" id="nav-home">
+            <span class="nav-icon" data-icon="home"></span>
+            <span>Çalışma Merkezi</span>
+          </a>
+          <a href="#/deneme" class="nav-link" data-route="exam" id="nav-exam">
+            <span class="nav-icon" data-icon="clock"></span>
+            <span>e-Sınav Simülasyonu</span>
+            <span class="nav-badge">60 Soru</span>
+          </a>
+          <a href="#/pratik" class="nav-link" data-route="practice" id="nav-practice">
+            <span class="nav-icon" data-icon="layers"></span>
+            <span>Konu Testleri</span>
+          </a>
+          <a href="#/kartlar" class="nav-link" data-route="flashcards" id="nav-flashcards">
+            <span class="nav-icon" data-icon="cards"></span>
+            <span>Bilgi Kartları</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-label">Kaynak & Mülakat</span>
+          <a href="#/notlar" class="nav-link" data-route="notes" id="nav-notes">
+            <span class="nav-icon" data-icon="book"></span>
+            <span>Mevzuat & Hap Notlar</span>
+          </a>
+          <a href="#/mulakat" class="nav-link" data-route="interview" id="nav-interview">
+            <span class="nav-icon" data-icon="mic"></span>
+            <span>Sözlü & Temsil Stüdyosu</span>
+          </a>
+          <a href="#/araclar" class="nav-link" data-route="tools" id="nav-tools">
+            <span class="nav-icon" data-icon="calculator"></span>
+            <span>Puan & Şart Hesapla</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-countdown" id="sidebar-countdown"></div>
+        <div class="sidebar-actions">
+          <button type="button" class="btn-ghost btn-sm" id="desktop-theme-toggle">
+            <span class="theme-icon-slot"></span>
+            <span id="theme-label">Gece Modu</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content" tabindex="-1"></main>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

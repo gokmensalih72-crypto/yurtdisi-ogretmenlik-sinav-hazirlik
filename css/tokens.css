@@ -1,0 +1,102 @@
+/* Design System Tokens — Warm Academic Editorial Palette */
+:root {
+  /* Surfaces */
+  --bg-canvas: #faf8f4;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3eee5;
+  --bg-muted: #ebe4d7;
+  --bg-sidebar: #f5f1e9;
+  --bg-elevated: #fffdf9;
+
+  /* Ink & Text */
+  --text-primary: #1a2229;
+  --text-secondary: #485460;
+  --text-muted: #6c7782;
+  --text-inverse: #faf8f4;
+
+  /* Brand & Semantic Accents */
+  --accent-primary: #9b2c2c;
+  --accent-primary-hover: #7d2121;
+  --accent-primary-soft: rgba(155, 44, 44, 0.09);
+  --accent-secondary: #1d4e5f;
+  --accent-secondary-hover: #163c4a;
+  --accent-secondary-soft: rgba(29, 78, 95, 0.09);
+  --accent-gold: #a67423;
+  --accent-gold-soft: rgba(166, 116, 35, 0.12);
+
+  /* Domain Colors */
+  --domain-turkce: #9b2c2c;
+  --domain-tarih: #8c5a1b;
+  --domain-egitim: #1d4e5f;
+  --domain-mevzuat: #3b5249;
+
+  /* Feedback States */
+  --status-success: #1f6e4a;
+  --status-success-soft: rgba(31, 110, 74, 0.11);
+  --status-error: #b83232;
+  --status-error-soft: rgba(184, 50, 50, 0.11);
+  --status-warn: #a66312;
+  --status-warn-soft: rgba(166, 99, 18, 0.12);
+
+  /* Borders & Elevation */
+  --border-subtle: rgba(26, 34, 41, 0.09);
+  --border-strong: rgba(26, 34, 41, 0.18);
+  --shadow-xs: 0 1px 2px rgba(26, 34, 41, 0.04);
+  --shadow-sm: 0 2px 8px rgba(26, 34, 41, 0.05), 0 1px 2px rgba(26, 34, 41, 0.04);
+  --shadow-md: 0 10px 28px rgba(26, 34, 41, 0.08), 0 2px 6px rgba(26, 34, 41, 0.04);
+
+  /* Typography */
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii & Spacing */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --sidebar-width: 284px;
+  --transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-base: 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #14171a;
+  --bg-surface: #1c2126;
+  --bg-subtle: #232930;
+  --bg-muted: #2c333c;
+  --bg-sidebar: #181c20;
+  --bg-elevated: #21272d;
+
+  --text-primary: #f1ede5;
+  --text-secondary: #b7c0c8;
+  --text-muted: #8894a0;
+  --text-inverse: #14171a;
+
+  --accent-primary: #d96464;
+  --accent-primary-hover: #e57b7b;
+  --accent-primary-soft: rgba(217, 100, 100, 0.14);
+  --accent-secondary: #58a9be;
+  --accent-secondary-hover: #71bbd0;
+  --accent-secondary-soft: rgba(88, 169, 190, 0.14);
+  --accent-gold: #dca848;
+  --accent-gold-soft: rgba(220, 168, 72, 0.14);
+
+  --domain-turkce: #d96464;
+  --domain-tarih: #d8a24a;
+  --domain-egitim: #58a9be;
+  --domain-mevzuat: #6fa88d;
+
+  --status-success: #4ab582;
+  --status-success-soft: rgba(74, 181, 130, 0.15);
+  --status-error: #e06c6c;
+  --status-error-soft: rgba(224, 108, 108, 0.15);
+  --status-warn: #e0a64c;
+  --status-warn-soft: rgba(224, 166, 76, 0.15);
+
+  --border-subtle: rgba(241, 237, 229, 0.09);
+  --border-strong: rgba(241, 237, 229, 0.18);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+}
